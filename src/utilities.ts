@@ -73,9 +73,9 @@ function isForfeitVUR(player: string, game: Game): boolean {
 }
 
 /**
- * FIDE 16.2.5: A requested bye is "terminal" if all subsequent rounds
- * for this player are also VURs (or it's the last round).
- */
+FIDE 16.2.5: A requested bye is "terminal" if all subsequent rounds
+for this player are also VURs (or it's the last round).
+*/
 function isTerminalBye(
   player: string,
   rounds: CompletedRound[],
@@ -118,9 +118,9 @@ function projectFore(rounds: CompletedRound[]): CompletedRound[] {
 }
 
 /**
- * Raw score — sum of awarded points from games, no FIDE 16 adjustments.
- * Does not include bye points (those are in Player.points).
- */
+Raw score — sum of awarded points from games, no FIDE 16 adjustments.
+Does not include bye points (those are in Player.points).
+*/
 function score(player: string, rounds: CompletedRound[]): number {
   let sum = 0;
   for (const g of gamesForPlayer(player, rounds)) {
@@ -142,9 +142,9 @@ function score(player: string, rounds: CompletedRound[]): number {
 }
 
 /**
- * FIDE 16.3: Adjusted score for the purpose of calculating opponents'
- * tiebreaks. Terminal requested byes (16.2.5) are evaluated as draws.
- */
+FIDE 16.3: Adjusted score for the purpose of calculating opponents'
+tiebreaks. Terminal requested byes (16.2.5) are evaluated as draws.
+*/
 function adjustedScore(player: string, rounds: CompletedRound[]): number {
   let sum = 0;
   for (const [roundIndex, round] of rounds.entries()) {
@@ -173,8 +173,8 @@ function adjustedScore(player: string, rounds: CompletedRound[]): number {
 }
 
 /**
- * FIDE 16.4: Dummy score for a participant's own unplayed round.
- */
+FIDE 16.4: Dummy score for a participant's own unplayed round.
+*/
 function dummyScoreForBye(
   player: string,
   rounds: CompletedRound[],
@@ -197,8 +197,8 @@ function dummyScoreForForfeit(
 }
 
 /**
- * Collect Buchholz contributions for a player per FIDE 16.
- */
+Collect Buchholz contributions for a player per FIDE 16.
+*/
 function contributions(
   player: string,
   rounds: CompletedRound[],
@@ -242,8 +242,8 @@ function contributions(
 }
 
 /**
- * FIDE 16.5 Cut-1 Exception.
- */
+FIDE 16.5 Cut-1 Exception.
+*/
 function applyCuts(items: Contribution[], count: number): Contribution[] {
   if (count <= 0 || items.length === 0) {
     return [...items];
